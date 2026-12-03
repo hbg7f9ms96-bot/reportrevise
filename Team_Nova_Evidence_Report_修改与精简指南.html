@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Nova Evidence Report 修改与精简指南</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Utilitarian Deep Research · Answer-first compact hero · TOC-ordered audit · Plus Jakarta Sans + Noto Sans SC + IBM Plex Mono · Crisp White #FFFFFF + Cobalt #1E3A8A · 0px radius · Hero metric + 2 SVG charts + 3 open tables */
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #2563EB;
+  --accent-text: #1E3A8A;
+  --accent-2: #B91C1C;
+  --accent-2-text: #7F1D1D;
+  --ok-text: #065F46;
+  --ok-bar: #10B981;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  padding: 56px clamp(24px, 8vw, 112px) 92px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.col-full { grid-column: 1 / -1; }
+.col-left { grid-column: 1 / 5; }
+.col-right { grid-column: 5 / -1; }
+
+@media (max-width: 900px) {
+  .col-left, .col-right {
+    grid-column: 1 / -1;
+  }
+}
+
+.measure { max-width: 68ch; }
+
+h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px 0;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.deck {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink2);
+  margin: 0 0 32px 0;
+  max-width: 72ch;
+}
+
+h2 {
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin: 0 0 16px 0;
+  color: var(--ink);
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 24px 0 8px 0;
+  color: var(--ink);
+}
+
+p { margin: 0 0 14px 0; color: var(--ink2); }
+ul, ol { margin: 0 0 16px 0; padding-left: 22px; color: var(--ink2); }
+li { margin-bottom: 8px; }
+strong { color: var(--ink); font-weight: 600; }
+
+code, .mono {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  color: var(--accent-text);
+}
+
+.sec {
+  margin-top: 64px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hair);
+}
+
+.hero-band {
+  padding-bottom: 36px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+}
+
+@media (max-width: 760px) {
+  .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.metric-val {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.metric-val.warn { color: var(--accent-2-text); }
+.metric-val.focus { color: var(--accent-text); }
+
+.metric-lbl {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 6px;
+}
+
+.pull-quote {
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--ink);
+  border-left: 3px solid var(--accent);
+  padding-left: 20px;
+  margin: 28px 0;
+  max-width: 62ch;
+}
+
+figure {
+  margin: 32px 0;
+  padding: 0;
+}
+
+figure .fig-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+figcaption {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+thead th {
+  font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding: 10px 12px 10px 0;
+  vertical-align: bottom;
+}
+
+tbody td {
+  padding: 14px 12px 14px 0;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink2);
+}
+
+.num {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.tag-del {
+  font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-2-text);
+  white-space: nowrap;
+}
+
+.tag-add {
+  font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.tag-ok {
+  font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ok-text);
+  white-space: nowrap;
+}
+
+.split-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 16px;
+}
+
+@media (max-width: 760px) {
+  .split-list { grid-template-columns: 1fr; }
+}
+
+.rule-top {
+  border-top: 1px solid var(--hair);
+  padding-top: 16px;
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="hero-band">
+    <h1>删掉七成重复附录，补齐六处硬性缺口，才能把报告拉进 Pioneering 档</h1>
+    <p class="deck">
+      基于 HRM5015-B 作业要求、评分标准、课堂两张评分重点图及导师最新建议，对 Team Nova 当前 171 页初稿进行逐节审计。当前初稿分析扎实、诚实不造假，但全篇约 48,877 词的体量与零标题样式正在掩盖核心证据，且存在缺失目录、缺失 Problem Map 与 Appendix C、遗漏 PESTLE、部分成员缺 CV 与 4.7 节正文等硬伤。
+    </p>
+    <div class="hero-metrics">
+      <div>
+        <div class="metric-val warn">171 页</div>
+        <div class="metric-lbl">当前报告总页数（约 48,877 词）</div>
+      </div>
+      <div>
+        <div class="metric-val focus">~12,000 词</div>
+        <div class="metric-lbl">建议精简后目标体量（约 35–45 页）</div>
+      </div>
+      <div>
+        <div class="metric-val warn">6 处</div>
+        <div class="metric-lbl">硬性缺失或未填占位符</div>
+      </div>
+      <div>
+        <div class="metric-val warn">0 次</div>
+        <div class="metric-lbl">正文提及 PESTLE 次数（需补入）</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec grid-12">
+    <div class="col-left">
+      <h2>对照课堂评分图与导师建议的四大核心诊断</h2>
+      <p class="measure">
+        课堂两张幻灯片反复强调同一句话：<strong>One group mark. Not length, not effort: the standard of evidence and reasoning.</strong>（只看证据与推理标准，不看篇幅与苦劳）。在 Pioneering（80–100）与 Tourist（50–59）的分水岭上，当前稿件恰好处在“分析深度接近 Explorer/Pioneering，但结构与排版拖累到 Tourist 体验”的危险区间。
+      </p>
+    </div>
+    <div class="col-right">
+      <div class="split-list">
+        <div class="rule-top">
+          <h3>1. Structure（一眼可读性）严重受损</h3>
+          <p>全篇 1,274 个段落全部使用 Word 的 <code>Normal</code> 样式，没有设置 Heading 1/2/3，也没有目录页（Contents Page）。老师无法“在几秒内定位到每个 Task”，48,877 词的长文极易导致评阅时错过重点并产生 misunderstanding。</p>
+        </div>
+        <div class="rule-top">
+          <h3>2. 缺关键证据且存在未填占位符</h3>
+          <p>Task 2 的 <strong>Problem Map</strong>、<strong>Appendix C（Timmons 核查与财务测算表）</strong>、<strong>Lean Canvas v2</strong> 均未放入文档；Task 3 跳过了 <strong>4.7 节</strong>；只有 Jenny 附了完整 CV；Appendix A 第 88 页还留着 Yujin 的红字占位符。</p>
+        </div>
+        <div class="rule-top">
+          <h3>3. 必须显式写出 What / How / Why 与变化</h3>
+          <p>导师明确要求：不要只写空泛的“学到了很多”，要展示 <strong>real answer &amp; real analysis process</strong>——当初做错了什么、依据什么证据推翻、之后<strong>改变了什么（change）</strong>。同时要在分析中明确提及 <strong>PESTLE</strong> 与 <strong>SWOT</strong>（三项任务皆有用、皆非强制）。</p>
+        </div>
+        <div class="rule-top">
+          <h3>4. 隐私脱敏与跨文档重复未清理</h3>
+          <p>正文 3.4 节写了“需删除受访者具体年龄与职业描述”，但 Appendix B 第 99–100 页仍保留着 <code>21 years old</code> 和 <code>28 years old, Corporate administrative staff</code>；References 连续重复粘贴了三遍。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <figure>
+      <div class="fig-title">附录 A、D、E 占用了全篇近七成篇幅，是导致重点被淹没的主要原因</div>
+      <svg viewBox="0 0 700 390" width="100%" role="img" aria-label="当前各部分词数与建议目标词数对比图">
+        <line x1="190" y1="30" x2="190" y2="330" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="305" y1="30" x2="305" y2="330" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="420" y1="30" x2="420" y2="330" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="535" y1="30" x2="535" y2="330" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="650" y1="30" x2="650" y2="330" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <text x="190" y="20" text-anchor="middle" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="13">0</text>
+        <text x="305" y="20" text-anchor="middle" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="13">3,000</text>
+        <text x="420" y="20" text-anchor="middle" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="13">6,000</text>
+        <text x="535" y="20" text-anchor="middle" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="13">9,000</text>
+        <text x="650" y="20" text-anchor="middle" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="13">12,000 词</text>
+
+        <text x="180" y="58" text-anchor="end" fill="#0F172A" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="600">正文 (Sec 1–5 + 总结)</text>
+        <rect x="190" y="40" width="445" height="14" fill="#CBD5E1"/>
+        <text x="642" y="52" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="13">~14,500</text>
+        <rect x="190" y="58" width="268" height="14" fill="#2563EB"/>
+        <text x="466" y="70" fill="#1E3A8A" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">~7,000</text>
+
+        <text x="180" y="114" text-anchor="end" fill="#0F172A" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="600">Appendix A (Task 1 日志)</text>
+        <rect x="190" y="96" width="388" height="14" fill="#CBD5E1"/>
+        <text x="585" y="108" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="13">10,116</text>
+        <rect x="190" y="114" width="76" height="14" fill="#2563EB"/>
+        <text x="274" y="126" fill="#1E3A8A" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">~2,000</text>
+
+        <text x="180" y="170" text-anchor="end" fill="#0F172A" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="600">Appendix B (问卷与访谈)</text>
+        <rect x="190" y="152" width="54" height="14" fill="#CBD5E1"/>
+        <text x="252" y="164" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="13">~1,400</text>
+        <rect x="190" y="170" width="46" height="14" fill="#2563EB"/>
+        <text x="244" y="182" fill="#1E3A8A" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">~1,200</text>
+
+        <text x="180" y="226" text-anchor="end" fill="#7F1D1D" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="600">Appendix C (Timmons/财务)</text>
+        <rect x="190" y="208" width="4" height="14" fill="#B91C1C"/>
+        <text x="202" y="220" fill="#7F1D1D" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">0 (当前缺失)</text>
+        <rect x="190" y="226" width="58" height="14" fill="#2563EB"/>
+        <text x="256" y="238" fill="#1E3A8A" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">~1,500 (需补齐)</text>
+
+        <text x="180" y="282" text-anchor="end" fill="#0F172A" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="600">Appendix D (Task 3 个人)</text>
+        <rect x="190" y="264" width="383" height="14" fill="#CBD5E1"/>
+        <text x="580" y="276" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="13">~10,000</text>
+        <rect x="190" y="282" width="69" height="14" fill="#2563EB"/>
+        <text x="267" y="294" fill="#1E3A8A" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">~1,800</text>
+
+        <text x="180" y="338" text-anchor="end" fill="#0F172A" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="600">Appendix E (CP1–4 表单)</text>
+        <rect x="190" y="320" width="172" height="14" fill="#CBD5E1"/>
+        <text x="370" y="332" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="13">~4,500</text>
+        <rect x="190" y="338" width="58" height="14" fill="#2563EB"/>
+        <text x="256" y="350" fill="#1E3A8A" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">~1,500</text>
+
+        <rect x="190" y="370" width="14" height="10" fill="#CBD5E1"/>
+        <text x="210" y="379" fill="#475569" font-family="Noto Sans SC, sans-serif" font-size="13">当前初稿词数</text>
+        <rect x="330" y="370" width="14" height="10" fill="#2563EB"/>
+        <text x="350" y="379" fill="#1E3A8A" font-family="Noto Sans SC, sans-serif" font-size="13">精简后建议词数（删除正文与附录重复粘贴后）</text>
+      </svg>
+      <figcaption>单位：英文单词数（按 EE Evidence Report Group Nova.docx 实测统计）。正文另有表格内约 13,381 词未重复计入上方条形。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec">
+    <h2>硬性清单核查：提交前必须补齐的六项缺口</h2>
+    <p class="measure">
+      对照 Student Guide 第 8–9 页的《Checklist before you submit》与导师口头要求，以下六项属于“如果不补，Completeness（完整性）维度会直接掉档”的硬性问题：
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%">核查项目</th>
+          <th style="width:16%">当前状态</th>
+          <th style="width:62%">具体问题与修改动作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 封面、团队信息与目录</strong></td>
+          <td><span class="tag-del">缺失</span></td>
+          <td>缺少正式封面与 <strong>Contents Page（目录页）</strong>；成员表仅有 <code>SBC-24-xxxx</code> 学号，缺少 <strong>UoB 学号</strong>，且未在表头明确写出 Tutorial Group（<code>Tut 2-4</code>）。必须在第一页补齐目录并给全篇设置 Word Heading 1/2/3 样式以自动生成页码。</td>
+        </tr>
+        <tr>
+          <td><strong>2. Task 2 关键工具图表</strong></td>
+          <td><span class="tag-del">缺失</span></td>
+          <td>Brief 与 Checklist 明确要求 <strong>Problem Map</strong>、<strong>Timmons Check</strong>、<strong>Lean Canvas v1 与 v2</strong>。当前稿件：无 Problem Map；正文 3.7 节指向的 <strong>Appendix C（Timmons + CFO 测算表 + Mullins 路测）整章缺失</strong>；仅有 Lean Canvas v1（第 102–103 页），缺少 <code>EE Task2.pdf</code> 第 28–30 页的 <strong>Lean Canvas v2</strong> 与 Mullins 汇总表。</td>
+        </tr>
+        <tr>
+          <td><strong>3. Task 3 个人计划与 CV</strong></td>
+          <td><span class="tag-del">不全</span></td>
+          <td>正文从 4.6 节直接跳到 4.8 节，缺少 <strong>4.7 Personal Development Action Plans</strong> 的组级汇总；且只有 Jenny 附了完整 CV，Wade 与 Yujin 无 CV，Jeavia 与 Olive 只有 4 行 Snapshot。需在 Appendix D 为 5 人统一补齐 1 页精简版 CV 与 GROW 行动表。</td>
+        </tr>
+        <tr>
+          <td><strong>4. 理论工具提及（PESTLE &amp; SWOT）</strong></td>
+          <td><span class="tag-del">未提及 PESTLE</span></td>
+          <td>全篇 171 页出现 7 次 SWOT，但 <strong>PESTLE 出现 0 次</strong>。导师明确提示：“PESTLE and SWOT? Useful in all three tasks, required in none.” 需在 Task 1（外部关税/运费/环保合规）、Task 2（校园消费/食品安全监管/微信生态）与 Task 3（AI 行业趋势）中点名提及并简短应用 PESTLE，同时点明其是辅助分析工具而非强制模板。</td>
+        </tr>
+        <tr>
+          <td><strong>5. 未填占位符与明显笔误</strong></td>
+          <td><span class="tag-del">需清理</span></td>
+          <td>第 88 页留有 <code>[Verbatim reflection from Yujin’s own Intervention 4 submission to be inserted here]</code>；第 51 页混入中文<code>“环节”</code>；第 89 页把 Kolb 拼成 <code>Colb</code>；第 165 页出现错词 <code>presentation Rong</code>；第 56–59 页 References 连续重复粘贴了 3 遍；第 33 页 Wade 个人反思中误留了 <code>Lenzing</code> 等无关词。</td>
+        </tr>
+        <tr>
+          <td><strong>6. 调研隐私匿名化</strong></td>
+          <td><span class="tag-del">未彻底脱敏</span></td>
+          <td>正文 3.4 节写了要删除具体年龄与职业描述，但 Appendix B 第 99–100 页依然保留 <code>21 years old</code> 与 <code>28 years old, Corporate administrative staff, working in an office around the university</code>。必须改为泛化表述（如 <code>Undergraduate student (junior)</code>、<code>Administrative staff near campus</code>）。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec">
+    <figure>
+      <div class="fig-title">按评分标准四维度评估，当前稿件在分析深度占优但结构与完整性明显拖后腿</div>
+      <svg viewBox="0 0 700 290" width="100%" role="img" aria-label="四个评分维度的当前水平与目标水平对比">
+        <line x1="170" y1="30" x2="170" y2="230" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="330" y1="30" x2="330" y2="230" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="450" y1="30" x2="450" y2="230" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="570" y1="30" x2="570" y2="230" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="650" y1="30" x2="650" y2="230" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <text x="170" y="20" text-anchor="middle" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="13">0</text>
+        <text x="330" y="20" text-anchor="middle" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="13">50 (Tourist)</text>
+        <text x="450" y="20" text-anchor="middle" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="13">70 (Explorer)</text>
+        <text x="570" y="20" text-anchor="middle" fill="#1E3A8A" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">85 (Pioneering)</text>
+
+        <text x="160" y="64" text-anchor="end" fill="#0F172A" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="600">1. Structure (结构导航)</text>
+        <rect x="170" y="48" width="185" height="18" fill="#B91C1C"/>
+        <line x1="570" y1="44" x2="570" y2="70" stroke="#1E3A8A" stroke-width="2.5"/>
+        <text x="363" y="62" fill="#7F1D1D" font-family="Noto Sans SC, sans-serif" font-size="13" font-weight="600">缺目录与标题样式，171页难检索</text>
+
+        <text x="160" y="116" text-anchor="end" fill="#0F172A" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="600">2. Traceability (证据溯源)</text>
+        <rect x="170" y="100" width="320" height="18" fill="#2563EB"/>
+        <line x1="570" y1="96" x2="570" y2="122" stroke="#1E3A8A" stroke-width="2.5"/>
+        <text x="498" y="114" fill="#1E3A8A" font-family="Noto Sans SC, sans-serif" font-size="13">Evidence/Hunch 标签好，但缺 Appendix C</text>
+
+        <text x="160" y="168" text-anchor="end" fill="#0F172A" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="600">3. Analytical Depth (深度)</text>
+        <rect x="170" y="152" width="355" height="18" fill="#10B981"/>
+        <line x1="570" y1="148" x2="570" y2="174" stroke="#1E3A8A" stroke-width="2.5"/>
+        <text x="532" y="166" fill="#065F46" font-family="Noto Sans SC, sans-serif" font-size="13">权衡清晰，需补 PESTLE 与具体挑战</text>
+
+        <text x="160" y="220" text-anchor="end" fill="#0F172A" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="600">4. Completeness (完整性)</text>
+        <rect x="170" y="204" width="215" height="18" fill="#B91C1C"/>
+        <line x1="570" y1="200" x2="570" y2="226" stroke="#1E3A8A" stroke-width="2.5"/>
+        <text x="393" y="218" fill="#7F1D1D" font-family="Noto Sans SC, sans-serif" font-size="13" font-weight="600">缺 Problem Map、App C、4.7 与部分 CV</text>
+
+        <rect x="170" y="260" width="14" height="10" fill="#B91C1C"/>
+        <text x="190" y="269" fill="#7F1D1D" font-family="Noto Sans SC, sans-serif" font-size="13">当前主要失分项</text>
+        <line x1="330" y1="258" x2="330" y2="274" stroke="#1E3A8A" stroke-width="2.5"/>
+        <text x="340" y="269" fill="#1E3A8A" font-family="Noto Sans SC, sans-serif" font-size="13">Pioneering 达标线（80–100 分）</text>
+      </svg>
+      <figcaption>依据 HRM5015-B 评分说明及课堂 Week 10 幻灯片四维标准进行定性定位（非实际打分）。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec">
+    <h2>按报告目录顺序：逐章修改与删减清单</h2>
+    <p class="measure">
+      下表严格按照你们最新 Evidence Report 的目录顺序（从封面至 Appendix E）排列。每一节都明确标出<strong>当前页码与词数</strong>、<strong>需要修改或补充的内容</strong>（重点落实导师要求的 <code>What do? Learn what? Change what? Prove? Specific challenge? PESTLE/SWOT</code>），以及<strong>可以直接删减或合并的冗余部分</strong>。
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%">目录章节与页码</th>
+          <th style="width:10%">当前体量</th>
+          <th style="width:39%">必须修改 / 补充（Real Analysis &amp; Proof）</th>
+          <th style="width:32%">建议删除 / 精简（防重点被淹没）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>封面与目录页</strong><br><span class="mono">P0（当前缺失）</span></td>
+          <td class="num">0 词</td>
+          <td><span class="tag-add">新增</span> 制作封面（模块名、小组名 Team Nova、Tutorial Group <code>Tut 2-4</code>、提交日期）；用 Word 标题样式自动生成 <strong>Table of Contents（带页码）</strong>；在成员表中补全 5 人的 <strong>UoB 学号</strong>。</td>
+          <td>无。注意控制目录在 1 页内，让老师 3 秒定位任意 Task 或 Appendix。</td>
+        </tr>
+        <tr>
+          <td><strong>1. Introduction</strong><br><span class="mono">P1–3 (1.1–1.3)</span></td>
+          <td class="num">~350 词</td>
+          <td><span class="tag-add">补充</span> 1.2 节末尾加一句对全篇分析工具的说明：说明团队在三个任务中按需引入了 <strong>PESTLE</strong>（外部宏观与法规/市场扫描）与 <strong>SWOT</strong>（内外部优劣势评估）作为辅助工具（<em>useful in all three tasks, required in none</em>），用于交叉检验直觉。</td>
+          <td><span class="tag-ok">保留</span> 这部分很紧凑。只需把 Table 1.1 中表头换行错位（<code>Interventi / on 1</code>）调整列宽即可。</td>
+        </tr>
+        <tr>
+          <td><strong>2.1–2.5 Task 1 干预分析</strong><br><span class="mono">P3–11</span></td>
+          <td class="num">~3,026 词</td>
+          <td><span class="tag-add">补充</span> 1) 在 2.1 或 2.4 节显式点出 <strong>PESTLE</strong>：如 Vietnam 关税翻倍与港口拥堵（Economic/Political）、德国 Rombach 认证标准（Legal/Technological）、20 年老员工与班次文化（Social）；<br>2) 2.2 节补入真实变更过程：Jenny 原拟削减培训预算，经 Olive 从 HR 视角提出“不培训买 CNC 无法释放产能”后<strong>当场推翻原方案并保留培训预算（Change + Proof: CP2/App A1）</strong>；<br>3) 2.5 节补充团队决策主线，目前全是 <code>As Quality Manager, I...</code> 的第一人称摘录，缺少全组决策逻辑总结。</td>
+          <td><span class="tag-del">大幅删减</span> 2.2–2.5 节现在几乎是把 Appendix A 的文字又复述了一遍（仅 2.2 就占 980 词）。正文每轮干预只需保留 <strong>300 词以内的核心决策链</strong>：<code>面临抉择 → 拒绝的选项与原因 → 最终决定与代价（Trade-off）→ 证据出处（App A1–A4）</code>，把个人角色长段发言留给精简后的 Appendix A。</td>
+        </tr>
+        <tr>
+          <td><strong>2.6–2.7 Task 1 对比与反思</strong><br><span class="mono">P11–15</span></td>
+          <td class="num">~673 词</td>
+          <td><span class="tag-add">改写</span> 2.7 节后半段（P14–15）直接粘贴了 CP3 个人反思原文，且有大量“I learned that...”句式。建议改写为 <strong>What happened → How we analysed → Why we changed</strong>：例如 Yujin 从只看海外市场潜力转向核查 600 万现金流与 55% 客户集中度；Wade 从“追交付速度”转向“先定止损线（walk-away threshold）”。</td>
+          <td><span class="tag-del">删除重复</span> 2.7 节前半段已经高度提炼了 3 条团队教训并总结了 5 人变化，后半段 P14–15 的 5 段个人独白与前文及 CP3 表格完全重复，可整段删除或压缩进 1 张对比小表。</td>
+        </tr>
+        <tr>
+          <td><strong>3.1–3.3 Task 2 选品与客户</strong><br><span class="mono">P15–21</span></td>
+          <td class="num">~1,767 词</td>
+          <td><span class="tag-add">补充</span> 1) 在 3.2 节嵌入或明确引用 <strong>Problem Map（问题树/因果图）</strong>（目前正文完全没有展示问题地图）；<br>2) 在 3.1/3.2 节显式提及用 <strong>PESTLE</strong> 扫描校园外部约束（如校内食堂垄断/外卖平台 20% 抽佣的经济约束、食品安全合规 Legal 约束）；<br>3) 补充竞争对手表（P18）的“实际价格验证缺失”说明（写明这只是定性观察而非价格审计，体现诚实）。</td>
+          <td><span class="tag-del">删减冗余</span> 3.2 节（843 词）与 3.3 节（772 词）、3.5 节（1,256 词）都在反复引用同一组数字（43% 不健康饮食、46% 缺便利设施、¥18 学生上限、¥30 白领上限）。3.2 聚焦“问题界定”，3.3 聚焦“客群分层”，不要在两节里重复解释 Q4–Q9 问卷局限性。</td>
+        </tr>
+        <tr>
+          <td><strong>3.4–3.5 Task 2 调研与分析</strong><br><span class="mono">P21–26</span></td>
+          <td class="num">~2,082 词</td>
+          <td><span class="tag-add">保留亮点并修正</span> 你们在 3.5 节写出了极佳的 <strong>Real Analysis Process</strong>（如纠偏 AI 把 46% 错归因到 Q4 而非 Q6、把“营养标签为核心卖点”推翻为仅作信任背书），这是冲 Pioneering 的王牌！只需补一句：<strong>为什么只访谈了 2 人而非原计划的 8–10 人（What challenge &amp; how dealt with）</strong>，并删除 P22–23 留给编辑者的内部提示语。</td>
+          <td><span class="tag-del">压缩一半</span> 3.4 与 3.5 节目前合计超 2,000 词，过于啰嗦。把 Q1–Q9 逐题复述压缩成一张<strong>“证据强度分级表（Evidence Ladder）”</strong>，重点突出“哪些假设被推翻、哪些改了方案”，篇幅可砍半而信息量不减。</td>
+        </tr>
+        <tr>
+          <td><strong>3.6–3.9 方案、财务与假设</strong><br><span class="mono">P26–31</span></td>
+          <td class="num">~2,164 词</td>
+          <td><span class="tag-add">补链条与证据</span> 1) 3.7 节引用的 <strong>Appendix C</strong> 目前不存在，必须把 <code>EE Task2.pdf</code> 第 25–30 页的 Mullins 七维评分表、CFO 基准测算（¥12.50 成本 / 30.5% 毛利 / 272 单盈亏平衡）及“半对压力测试（-¥0.90/单）”补进 Appendix C；<br>2) 补充 <strong>Timmons Model</strong>（机会–资源–团队三要素匹配）的真实评估表；<br>3) 明确说明导师在 CP3 指出价格敏感度后，团队如何将定价锁定在 ¥18。</td>
+          <td><span class="tag-del">合并去重</span> 3.8（MVP 做什么/不做什么）和 3.9（Evidence/Hunch/Contradicted 列表）占了 1,379 词，且内容与 <code>Lean Canvas v2</code> 高度重叠。建议直接放入高清 <strong>Lean Canvas v2 图/表</strong>，正文只保留 300 词解释“从 v1 到 v2 改了什么、为什么改”。</td>
+        </tr>
+        <tr>
+          <td><strong>3.10–3.11 Task 2 决策与学习</strong><br><span class="mono">P31–33</span></td>
+          <td class="num">~950 词</td>
+          <td><span class="tag-add">深化挑战</span> 3.11 节写得很好（指出“证据在推翻我们喜欢的想法时最有价值”），可再把 5 位成员的反思（P32–33）合并成“分析方法如何改变我们的判断”，避免重复“我们要靠调研而不是假设”。</td>
+          <td><span class="tag-del">精简</span> 3.10 的数据复述与 3.7/3.9 重复，压缩至 200 词以内，直接聚焦“为何选 Pivot 而非 Proceed/Perish”。</td>
+        </tr>
+        <tr>
+          <td><strong>4.1–4.4 Task 3 职业与辅导</strong><br><span class="mono">P33–40</span></td>
+          <td class="num">~589 词</td>
+          <td><span class="tag-add">强化辅导前后对比</span> 4.4 节补充 <strong>Coaching 前后的具体变化（Before vs After）</strong>：例如 Olive 从“靠买手夸奖自信”转向“必须补齐单店 P&amp;L 与品牌拆解数据”；Wade 从“只给结论不带数字”转向“5 分钟无稿路演带 3 个核心指标”。同时点明 4.2/4.4 使用了 <strong>SWOT</strong> 与 <strong>GROW</strong>。</td>
+          <td><span class="tag-ok">保留表格</span> 4.1、4.2、4.3、4.4 的汇总表非常清晰，是全篇结构最好的部分，建议保持。</td>
+        </tr>
+        <tr>
+          <td><strong>4.5–4.8 AI、目标与就业力</strong><br><span class="mono">P40–47</span></td>
+          <td class="num">~1,743 词</td>
+          <td><span class="tag-add">关键补漏</span> 1) 补回缺失的 <strong>4.7 节（团队 GROW 行动计划汇总与核心时间线）</strong>；<br>2) 4.5 节的 <strong>AI Use Disclosure（AI 使用声明）</strong>不应埋在 4.5 末尾两行，需单列为一节（或放在 References 前），写清在 Task 1/2/3 用了什么工具、核查并纠正了什么错误（如 Q4/Q6 错配）；<br>3) 4.5 节可顺带提及 <strong>PESTLE</strong> 中的 Technological（AI 冲击）与 Legal/Ethical（数据隐私、算法偏见）。</td>
+          <td><span class="tag-del">大幅瘦身</span> 4.5 节目前 1,123 词（每个人写一大段 AI 影响），4.8 节（540 词）也是 5 人大段独白。建议将 4.5 压缩为 1 张“5 人目标岗位的 AI 替代风险 vs 人类不可替代壁垒对比表”+ 1 段项目实测复盘；4.8 提炼 3 条全组共识即可。</td>
+        </tr>
+        <tr>
+          <td><strong>5. Team Development</strong><br><span class="mono">P47–54</span></td>
+          <td class="num">~1,773 词</td>
+          <td><span class="tag-add">导师重点要求：Specific Challenge!</span> 5.3 节已经指出了 2 个真实挑战（版本命名混乱、Jenny 不敢在会上坚持预算观点）及具体解法（<code>author-task-version</code> 命名 + 3 天缓冲期 + 轮岗发言），这非常符合老师要求。建议再补入 1 个<strong>探究/调研中的实际挑战</strong>：如文献筛选与问卷回收慢导致 CP2 延误、队长从 Jenny 交接给 Olive 的真实原因与交接机制，写清 <strong>What is challenge? How deal with? What changed?</strong></td>
+          <td><span class="tag-del">合并去重</span> 5.1（Tuckman 表）、5.2（Teamwork 四个转变表）、5.5（Charter 核查表）三张表在讲同一条时间线，建议合并为一张“学期团队演进与 Charter 落地表”，5.6 节与 2.7/3.11/4.8 重复的任务反思也可删减一半。</td>
+        </tr>
+        <tr>
+          <td><strong>Assignment Summary &amp; References</strong><br><span class="mono">P54–59</span></td>
+          <td class="num">~1,183 词</td>
+          <td><span class="tag-add">修正</span> Assignment Summary 改名为更贴合的 <strong>Conclusion / Synthesis</strong>，用一段话把 Task 1→2→3 串成“一个完整的故事”（约束决策 → 市场验证 → 自我迭代）；<strong>References</strong> 按 Harvard 格式统一排序并去重。</td>
+          <td><span class="tag-del">删除重复</span> P56–59 的 References 被连续粘贴了 3 遍（含重复的 Kolb、Mullins、ILO、WEF），必须删掉重复的 2 遍，只留 1 份完整且格式统一的 Harvard 参考文献表。</td>
+        </tr>
+        <tr>
+          <td><strong>Appendix A: Task 1 Logs</strong><br><span class="mono">P59–90</span></td>
+          <td class="num">10,116 词</td>
+          <td><span class="tag-add">补全缺口</span> 补上第 88 页 Yujin 在 Intervention 4 缺失的反思段落（可从 <code>EE Task1 Intervention.docx</code> 第 30–33 页提取其 CRM 视角决策与公平调查分析，补写 3 句个人反思）。</td>
+          <td><span class="tag-del">砍掉 70%</span> 当前 Appendix A 长达 32 页，因为除了包含 4 份团队记录外，还把每个人冗长的原始发言整段贴入。建议每轮干预只保留 <strong>1 页结构化决策日志表</strong>（角色分工、核心证据、拒绝/采纳选项、Trade-off、关键分歧解决），可从 32 页压缩到 6–8 页。</td>
+        </tr>
+        <tr>
+          <td><strong>Appendix B: 问卷与访谈</strong><br><span class="mono">P90–101</span></td>
+          <td class="num">~1,400 词</td>
+          <td><span class="tag-add">脱敏与补标号</span> 1) 删除第 99–100 页受访者的具体年龄（<code>21 years old</code> / <code>28 years old</code>）和精确工作单位描述；<br>2) 为问卷（B1）、图表（B2）、访谈记录（B3）加上清晰编号；<br>3) 在 P102–103 的 Lean Canvas v1 加上 <strong>Appendix C1</strong> 标签，并补齐 <strong>Lean Canvas v2</strong>。</td>
+          <td><span class="tag-del">精简图表排版</span> Q1–Q9 图表排版松散（P95 为空白页，P96 只有 1 张图），可 2×2 拼版展示，节省 2–3 页空白。</td>
+        </tr>
+        <tr>
+          <td><strong>Appendix C: Task 2 模型与测算</strong><br><span class="mono">当前整章缺失</span></td>
+          <td class="num">0 词</td>
+          <td><span class="tag-add">必须新建</span> 放入：<strong>C1 Problem Map</strong>；<strong>C2 Lean Canvas v1 &amp; v2</strong>（带 Evidence/Hunch/Contradicted 标签）；<strong>C3 Timmons Model 评估表</strong>；<strong>C4 CFO 财务测算与 Half-Right 压力测试 + Mullins 七维评分表</strong>（直接从 <code>EE Task2.pdf</code> P25–30 整理迁入）。</td>
+          <td>不需要放入 <code>EE Task2.pdf</code> 第 15–24 页那 24 道 AI Stress Test 的全部问答全文！只需保留“AI 压力测试发现并纠正了哪 2 个错误”的 1 张摘要表即可。</td>
+        </tr>
+        <tr>
+          <td><strong>Appendix D: Task 3 个人档案</strong><br><span class="mono">P105–137</span></td>
+          <td class="num">~10,000 词</td>
+          <td><span class="tag-add">统一格式</span> 为 D1–D5 每位成员统一模板：<strong>1 页精简 CV + 1 张 GROW 辅导记录表</strong>（含 Coach 签字/批注与日期）。目前 D1/D2 缺完整 CV，D3/D5 完全没附 CV。</td>
+          <td><span class="tag-del">砍掉 80%</span> 目前 D1–D5 把每个人的 Task 3 长文完整粘贴了一遍（33 页），与正文 4.1–4.8 严重重复。删掉所有个人叙述段落，仅保留“CV + GROW 表格”作为原始凭证。</td>
+        </tr>
+        <tr>
+          <td><strong>Appendix E: 会议与 Check Points</strong><br><span class="mono">P137–170</span></td>
+          <td class="num">~4,500 词</td>
+          <td><span class="tag-add">补全响应</span> 在 CP1–CP4 每份导师评语下方，用 2 句话显式写出<strong>“针对导师反馈，我们改了什么（What we changed as a result）”</strong>（Student Guide 第 8 页明确要求）。</td>
+          <td><span class="tag-del">压缩重复</span> 1.1–1.5 会议记录与后文粘贴的 CP1–CP4 表单内容高度重合，且 P170 末尾莫名其妙又重复粘贴了一遍 CP1 的 Risk 1–3，P171 还是空白页。保留“会议要点摘要表 + CP1–CP4 精简表单 + 导师反馈与整改记录”即可。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec">
+    <h2>实操改写示范：如何把“空泛感言”改成导师要的“证据链”</h2>
+    <p class="measure">
+      老师特别叮嘱：<em>不要直说“I have learnt a lot”，要说 What? How? Why? 并且要结合 PESTLE / SWOT 与具体 Challenge。</em>以下三组对比可以直接套用到你们的正文修改中：
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%">修改场景</th>
+          <th style="width:36%">原稿常见写法（容易被判泛泛而谈）</th>
+          <th style="width:46%">建议改写（What + How + Why + Proof + 工具词）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Task 1 财务与 HR 冲突</strong><br><span class="mono">Sec 2.2 / 2.7</span></td>
+          <td><em>"I learned that financial decisions cannot be isolated and we need to consider different departments' opinions."</em>（仅陈述学到了什么，没有过程和证据。）</td>
+          <td><strong>What &amp; How:</strong> 在 Intervention 1 中，CFO（Jenny）最初计划削减培训预算以保住 600 万现金流；但 HR（Olive）结合操作工技能缺口指出，若无配套培训，CNC 设备无法释放产能。<strong>Why &amp; Change:</strong> 团队推翻了单纯的财务削减方案，保留培训预算并写入开放行动项（Appendix A1；CP2）。这印证了 <strong>SWOT</strong> 中的内部运营短板必须与财务约束联动评估。</td>
+        </tr>
+        <tr>
+          <td><strong>Task 2 外部环境与假设推翻</strong><br><span class="mono">Sec 3.2 / 3.6</span></td>
+          <td><em>"Through interviews we found students care about price and convenience, so we decided to pivot to WeChat pre-order."</em>（缺少工具词与完整因果证明。）</td>
+          <td><strong>PESTLE + Proof:</strong> 结合 <strong>PESTLE</strong> 扫描，我们发现外卖平台 20% 抽佣与食材通胀（Economic）使单餐成本在压力测试下亏损 ¥0.90，且宿舍自取受校内时段与食安规范约束（Legal/Social）。同时，两名受访者均表示不看营养标签（Appendix B3），推翻了“营养标签为核心卖点”的初始假设，迫使 Lean Canvas v2 将其降级为信任背书并 Pivot 至微信接龙预售（Appendix C2、C4）。</td>
+        </tr>
+        <tr>
+          <td><strong>团队协作与调研挑战</strong><br><span class="mono">Sec 3.4 / 5.3</span></td>
+          <td><em>"We had some communication and file management problems, so we made rules to solve them."</em>（挑战不够 specific。）</td>
+          <td><strong>Specific Challenge &amp; Fix:</strong> 1) <strong>协作挑战：</strong>CP3 集成时发现多份文件无署名且存在并发修改冲突（如 Q4/Q6 数据误归因）；团队立即推行 <code>author-task-version</code> 命名、每周单一版本核查及提交前 3 天内部缓冲期（Appendix E1.3）。2) <strong>调研挑战：</strong>CP1 计划访谈 8–10 人但因课表冲突与时间低估仅完成 2 人（CP2）；团队在 3.5 节如实降级证据权重，不将其伪装为代表性结论，转而用两周 MVP 预售实单来验证付费意愿。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <blockquote class="pull-quote">
+      修改优先级建议：先用 Word 标题样式与目录搭好骨架（Structure）→ 补齐 Problem Map、Appendix C、4.7 节、成员 CV 与 Yujin 反思（Completeness）→ 植入 PESTLE 与具体 Challenge 改写（Analytical Depth）→ 最后大刀阔斧删掉正文与附录间的重复粘贴（从 171 页瘦身至 40 页左右）。
+    </blockquote>
+  </section>
+
+</main>
+</body>
+</html>
